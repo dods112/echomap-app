@@ -32,6 +32,16 @@ return [
 
     'connections' => [
 
+        'turso' => [
+            'driver' => 'turso',
+            'db_url' => env('TURSO_DATABASE_URL'),
+            'access_token' => env('TURSO_AUTH_TOKEN'),
+            'db_replica' => null,
+            'prefix' => '',
+            'foreign_key_constraints' => true,
+            'sticky' => true,
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),

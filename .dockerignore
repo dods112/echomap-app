@@ -3,12 +3,7 @@
 vendor
 node_modules
 public/hot
-public/build
 public/storage
 database/*.sqlite
 bootstrap/cache/*.php
 storage/logs/*
-storage/framework/cache/data/*
-storage/framework/sessions/*
-storage/framework/views/*
-storage/app/public/*
