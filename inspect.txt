@@ -1,0 +1,108 @@
+﻿=== VIEWS ===
+resources\views\dashboard.blade.php
+resources\views\info.blade.php
+resources\views\map.blade.php
+resources\views\welcome.blade.php
+resources\views\auth\confirm-password.blade.php
+resources\views\auth\forgot-password.blade.php
+resources\views\auth\login.blade.php
+resources\views\auth\register.blade.php
+resources\views\auth\reset-password.blade.php
+resources\views\auth\verify-email.blade.php
+resources\views\components\application-logo.blade.php
+resources\views\components\auth-session-status.blade.php
+resources\views\components\danger-button.blade.php
+resources\views\components\dropdown-link.blade.php
+resources\views\components\dropdown.blade.php
+resources\views\components\input-error.blade.php
+resources\views\components\input-label.blade.php
+resources\views\components\modal.blade.php
+resources\views\components\nav-link.blade.php
+resources\views\components\primary-button.blade.php
+resources\views\components\responsive-nav-link.blade.php
+resources\views\components\secondary-button.blade.php
+resources\views\components\text-input.blade.php
+resources\views\layouts\app.blade.php
+resources\views\layouts\brand.blade.php
+resources\views\layouts\guest.blade.php
+resources\views\layouts\navigation.blade.php
+resources\views\partials\home-footer.blade.php
+resources\views\partials\home-nav.blade.php
+resources\views\partials\ph.blade.php
+resources\views\profile\edit.blade.php
+resources\views\profile\partials\delete-user-form.blade.php
+resources\views\profile\partials\update-password-form.blade.php
+resources\views\profile\partials\update-profile-information-form.blade.php
+=== PUBLIC CSS/JS ===
+echomap-auth.css  6KB
+echomap-home.css  12KB
+echomap-map.css  31KB
+echomap-pages.css  8KB
+echomap-profile.css  12KB
+echomap-v2.css  15KB
+echomap.css  40KB
+=== CAMPUS CONFIG ===
+<?php
+
+return [
+    'name' => 'NEMSU Main Campus (Tandag)',
+    'center' => ['lat' => 9.03944, 'lng' => 126.21611],
+    'zoom' => 17,
+    'minZoom' => 16,
+    'bounds' => [
+        'south' => 9.0355,
+        'north' => 9.0435,
+        'west'  => 126.2133,
+        'east'  => 126.2185,
+    ],
+];
+=== API ROUTES ===
+
+                                          
+  The "--columns" option does not exist.  
+                                          
+
+=== MAP KEY LINES ===
+--- map.blade.php
+67: <button id="heatBtn" data-tip="Heatmap" aria-label="Toggle heatmap"><i data-ic="flame" data-s="18"></i></button>
+210: return fetch(url, o);
+212: const getRaw = url => fetch(url, { headers: { Accept: 'application/json' } });
+219: let heat = false, satOn = false, timer = null, pickMode = false, picked = null, pickMarker = null;
+220: let cluster = null, heatLayer = null, locCircle = null, locFocus = null, first = true, storyTok = 0;
+228: const map = L.map('map', { center: [CAMPUS.center.lat, CAMPUS.center.lng], zoom: CAMPUS.zoom, minZoom: CAMPUS.minZoom, maxZoom: 19, maxBounds: campusB
+231: L.rectangle(campusBounds, { color: '#f08a68', weight: 1, fill: false, dashArray: '6 6', interactive: false }).addTo(map);
+258: else map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 18), { duration: .6 });
+262: function match(p, skipYear) {
+272: function render() {
+274: if (heatLayer) { map.removeLayer(heatLayer); heatLayer = null; }
+277: cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 55,
+281: if (heat) heatLayer = L.layerGroup(list.map(p => L.circle([p.lat, p.lng], { radius: 85, stroke: false, fillColor: COLORS[p.theme] || '#f08a68', fillOp
+296: async function load() {
+297: const [p, d, l] = await Promise.all([getJSON('/api/pins'), getJSON('/api/discover'), getJSON('/api/locations')]);
+324: $('reset').onclick = () => map.flyTo([CAMPUS.center.lat, CAMPUS.center.lng], CAMPUS.zoom, { duration: .6 });
+325: $('locate').onclick = () => map.flyToBounds(campusBounds, { duration: .6 });
+331: $('heatBtn').onclick = () => { heat = !heat; $('heatBtn').classList.toggle('on', heat); $('heatBtn').dataset.tip = heat ? 'Heatmap on' : 'Heatmap'; re
+371: function renderLP() {
+383: else if (view === 'saved') { const l = pins.filter(p => p.saved); body = l.length ? `<div class="lps">${l.map(memRow).join('')}</div>` : '<p class="lp
+384: else if (view === 'mine') { const l = pins.filter(p => p.author_id === ME); body = l.length ? `<div class="lps">${l.map(memRow).join('')}</div>` : '<p
+408: const d = await getJSON('/api/discover?page=' + (discPage + 1));
+452: function renderPop() {
+473: function selectPin(id) {
+479: async function openPin(id) {
+480: const p = await getJSON('/api/pins/' + id); if (!p) return;
+493: loadStory(`/api/story/${p.id}`, `/api/story/${p.id}/regenerate`);
+504: const r = await post(`/api/pins/${current.id}/save`, {}); if (!r.ok) return;
+508: async function react(s) { if (!AUTH) { location = '/login'; return; } const r = await post(`/api/pins/${current.id}/react`, { symbol: s }); if (r.ok) 
+509: async function sendComment(e) { e.preventDefault(); const b = $('cbody').value.trim(); if (!b) return; const r = await post(`/api/pins/${current.id}/c
+511: async function loadStory(url, regenUrl, regen = false) {
+531: const d = await getJSON('/api/locations/' + id); if (!d) return;
+536: map.flyToBounds(locCircle.getBounds(), { maxZoom: 19, duration: .6 });
+550: loadStory(`/api/location-story/${d.id}`, `/api/location-story/${d.id}/regenerate`);
+552: function renderLocMems() {
+562: if (locCircle) map.flyToBounds(locCircle.getBounds(), { maxZoom: 19, duration: .6 });
+569: const nx = await getJSON(`/api/locations/${curLoc}?page=${locPage + 1}`);
+696: const r = await post('/api/pins', fd, true);
+--- welcome.blade.php
+164: const m = L.map(heroEl, { center, zoom: C.zoom, zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, k
+175: const m = L.map(prevEl, { center, zoom: C.zoom, minZoom: C.minZoom, maxZoom: 19, maxBounds: bounds, maxBoundsViscosity: 1, scrollWheelZoom: false });
+178: L.rectangle(bounds, { color: '#f28a6a', weight: 1, opacity: .45, fill: false, dashArray: '5 6', interactive: false }).addTo(m);

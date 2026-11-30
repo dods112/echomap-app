@@ -1,47 +1,31 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+  <div class="au-head">
+    <h1>Welcome back</h1>
+    <p>Log in to pin and explore memories on the NEMSU Main Campus.</p>
+  </div>
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+  @if (session('status'))<div class="au-note ok" role="status">{{ session('status') }}</div>@endif
+  @if ($errors->any())<div class="au-note err" role="alert">{{ $errors->first('email') ?: $errors->first() }}</div>@endif
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+  <form method="POST" action="{{ route('login') }}" class="au-form" data-busy="Logging in..." novalidate>
+    @csrf
+    <div class="f">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username" class="@error('email') bad @enderror">
+    </div>
+    <div class="f">
+      <div class="lr">
+        <label for="password">Password</label>
+        @if (Route::has('password.request'))<a href="{{ route('password.request') }}">Forgot password?</a>@endif
+      </div>
+      <div class="pw">
+        <input id="password" name="password" type="password" required autocomplete="current-password" class="@error('email') bad @enderror">
+        <button type="button" class="tg" data-toggle="password" aria-pressed="false">Show</button>
+      </div>
+    </div>
+    <label class="ck"><input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}><span>Keep me logged in on this device</span></label>
+    <button class="au-btn" type="submit">Log in</button>
+  </form>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
+  <p class="au-alt">New to Echo-Map? <a href="{{ route('register') }}">Create an account</a></p>
 </x-guest-layout>

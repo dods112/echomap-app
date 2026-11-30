@@ -1,0 +1,71 @@
+:root{--bg:#111412;--s1:#191d1a;--s2:#20251f;--ln:#2a302c;--ln2:#3a423c;--iv:#f3eee2;--mu:#99a199;--ac:#f28a6a;--ac2:#f6a085}
+*{box-sizing:border-box}
+body.au-body{margin:0;background:var(--bg);color:var(--iv);font:15px/1.6 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+.au{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+
+/* left editorial panel */
+.au-art{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:40px 56px;background:radial-gradient(900px 520px at 15% 0,#25201c,transparent 65%),#0f1210;border-right:1px solid var(--ln)}
+.au-topo{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+.au-art>*:not(.au-topo){position:relative;z-index:1}
+.au-art .em-brand{font-size:26px}
+.au-eyebrow{display:block;font-size:11px;letter-spacing:2.2px;color:var(--ac);font-weight:700}
+.au-art-mid h2{font:400 clamp(40px,4.6vw,68px)/1 'DM Serif Display',serif;margin:18px 0 16px;letter-spacing:-.4px}
+.au-art-mid h2 em{font-style:italic;color:var(--ac)}
+.au-art-mid>p{color:#b4b9b3;font-size:17px;max-width:460px;margin:0}
+.au-trust{list-style:none;margin:30px 0 0;padding:0;max-width:460px}
+.au-trust li{position:relative;padding:11px 0 11px 22px;border-top:1px solid var(--ln);color:#c7ccc5;font-size:14px}
+.au-trust li:last-child{border-bottom:1px solid var(--ln)}
+.au-trust li::before{content:"";position:absolute;left:0;top:20px;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.au-art-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:11px ui-monospace,Consolas,monospace;letter-spacing:1.4px;color:var(--mu);text-transform:uppercase}
+
+/* right form column */
+.au-main{display:flex;flex-direction:column;min-height:100vh;padding:28px 40px}
+.au-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.au-mbrand{display:none}.au-mbrand .em-brand{font-size:22px}
+.au-back{margin-left:auto;font-size:13px;color:var(--mu);text-decoration:none;padding:6px 4px}.au-back:hover{color:var(--iv)}
+.au-box{width:100%;max-width:400px;margin:auto;padding:36px 0}
+.au-head h1{font:400 clamp(32px,3.4vw,44px)/1.05 'DM Serif Display',serif;margin:0 0 8px}
+.au-head p{color:var(--mu);margin:0 0 26px}
+.au-note{border-radius:6px;padding:11px 14px;font-size:14px;margin-bottom:18px;border:1px solid}
+.au-note.err{background:#2a1717;border-color:#6b3030;color:#f0b4b4}
+.au-note.ok{background:#16261b;border-color:#2f5a3c;color:#a9d9b8}
+
+.au-form .f{margin-bottom:18px}
+.au-form label:not(.ck){display:block;font-size:13px;font-weight:500;color:#d9d4c7;margin-bottom:7px}
+.au-form input:not([type=checkbox]){width:100%;height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--ln2);background:var(--s1);color:var(--iv);font:inherit;transition:border-color .2s,box-shadow .2s}
+.au-form input:not([type=checkbox]):hover{border-color:#4b534d}
+.au-form input:not([type=checkbox]):focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px #f28a6a26}
+.au-form input.bad{border-color:#b9514f}
+.au-form input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px var(--s1) inset;-webkit-text-fill-color:var(--iv)}
+.lr{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.lr label{margin-bottom:7px}
+.lr a{font-size:13px;color:var(--ac);text-decoration:none}.lr a:hover{text-decoration:underline}
+.pw{position:relative}.pw input{padding-right:64px!important}
+.tg{position:absolute;right:6px;top:6px;height:36px;padding:0 12px;border:0;border-radius:4px;background:none;color:var(--mu);font:600 12px 'DM Sans',sans-serif;cursor:pointer}.tg:hover{color:var(--iv);background:var(--s2)}
+.fe{color:#e89a9a;font-size:12.5px;margin:6px 0 0}.hint{color:var(--mu);font-size:12.5px;margin:6px 0 0}
+.ck{display:flex;align-items:center;gap:10px;margin:4px 0 22px;color:#c2c7c1;font-size:14px;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1px solid #566058;border-radius:4px;background:var(--s1);display:grid;place-content:center;cursor:pointer;flex:none}
+.ck input:checked{background:var(--ac);border-color:var(--ac)}
+.ck input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #1b1715;border-bottom:2px solid #1b1715;transform:rotate(-45deg) translate(1px,-1px)}
+.au-btn{width:100%;height:50px;border:1px solid var(--ac);border-radius:6px;background:var(--ac);color:#1b1715;font:700 15px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.au-btn:hover{background:var(--ac2);border-color:var(--ac2)}
+.au-btn:disabled{opacity:.65;cursor:progress}
+.au-legal{font-size:12.5px;color:var(--mu);margin:14px 0 0}.au-legal a{color:#d9d4c7}
+.au-alt{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:14px}
+.au-alt a{color:var(--iv);font-weight:700;text-decoration:none;border-bottom:1px solid var(--ac);padding-bottom:1px}.au-alt a:hover{color:var(--ac2)}
+.au-foot{display:flex;justify-content:center;gap:10px;margin:0;font-size:12px;color:var(--mu)}.au-foot a{text-decoration:none}.au-foot a:hover{color:var(--iv)}
+
+/* Breeze pages (forgot / reset password) inside the new layout */
+.au-body.em-scope .au-box .bg-white,.au-body.em-scope .au-box .shadow-md{background:none!important;box-shadow:none!important;padding:0!important}
+.au-body.em-scope .au-box .sm\:rounded-lg{border:0!important}
+.au-body.em-scope .au-box button[type=submit]{height:48px;border-radius:6px!important}
+
+@media (max-width:900px){
+.au{grid-template-columns:1fr}
+.au-art{display:none}
+.au-mbrand{display:block}
+.au-main{padding:20px 22px}
+.au-box{padding:28px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

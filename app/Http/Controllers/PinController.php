@@ -19,7 +19,7 @@ class PinController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $pins = Pin::with('user:id,name')
+        $pins = Pin::with('user:id,name')->withCount(['comments', 'reactions'])->withExists(['savedBy as is_saved' => fn ($q) => $q->where('users.id', $request->user()?->id ?? 0)])
             ->visibleTo($request->user())
             ->orderBy('created_at')
             ->get()
@@ -102,6 +102,14 @@ class PinController extends Controller
         return response()->json(['ok' => true]);
     }
 
+    public function save(Request $request, Pin $pin): JsonResponse
+    {
+        $this->ensureVisible($request, $pin);
+        $request->user()->savedPins()->toggle($pin->id);
+
+        return response()->json(['saved' => $request->user()->savedPins()->where('pins.id', $pin->id)->exists()]);
+    }
+
     private function ensureVisible(Request $request, Pin $pin): void
     {
         abort_unless(Pin::visibleTo($request->user())->whereKey($pin->id)->exists(), 404);
@@ -121,6 +129,11 @@ class PinController extends Controller
             'author' => $p->user->name,
             'initials' => $p->user->initials,
             'photo_url' => $p->photo_url,
+            'author_id' => $p->user_id,
+            'excerpt' => \Illuminate\Support\Str::limit($p->body, 90),
+            'comments_count' => $p->comments_count ?? $p->comments()->count(),
+            'reactions_count' => $p->reactions_count ?? $p->reactions()->count(),
+            'saved' => (bool) ($p->is_saved ?? (auth()->id() && $p->savedBy()->where('users.id', auth()->id())->exists())),
         ];
     }
 }

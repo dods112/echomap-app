@@ -45,6 +45,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Pin::class, 'saved_pins')->withTimestamps();
     }
 
+    public function getAvatarUrlAttribute(): ?string
+    {
+        return $this->avatar_path ? \Illuminate\Support\Facades\Storage::url($this->avatar_path) : null;
+    }
+
     public function getInitialsAttribute(): string
     {
         return collect(preg_split('/\s+/', trim($this->name)))

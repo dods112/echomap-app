@@ -1,52 +1,41 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+  <div class="au-head">
+    <h1>Become a contributor</h1>
+    <p>Create an account to preserve your memories of the NEMSU Main Campus.</p>
+  </div>
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
+  @if ($errors->any())<div class="au-note err" role="alert">Please fix the highlighted fields and try again.</div>@endif
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+  <form method="POST" action="{{ route('register') }}" class="au-form" data-busy="Creating account..." novalidate>
+    @csrf
+    <div class="f">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" value="{{ old('name') }}" required autofocus autocomplete="name" class="@error('name') bad @enderror">
+      @error('name')<p class="fe">{{ $message }}</p>@enderror
+    </div>
+    <div class="f">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="username" class="@error('email') bad @enderror">
+      @error('email')<p class="fe">{{ $message }}</p>@enderror
+    </div>
+    <div class="f">
+      <label for="password">Password</label>
+      <div class="pw">
+        <input id="password" name="password" type="password" required autocomplete="new-password" class="@error('password') bad @enderror">
+        <button type="button" class="tg" data-toggle="password" aria-pressed="false">Show</button>
+      </div>
+      @error('password')<p class="fe">{{ $message }}</p>@else<p class="hint">At least 8 characters.</p>@enderror
+    </div>
+    <div class="f">
+      <label for="password_confirmation">Confirm password</label>
+      <div class="pw">
+        <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password">
+        <button type="button" class="tg" data-toggle="password_confirmation" aria-pressed="false">Show</button>
+      </div>
+    </div>
+    <button class="au-btn" type="submit">Create account</button>
+    <p class="au-legal">By creating an account you agree to the <a href="{{ route('about') }}#guidelines">Community Guidelines</a> and the <a href="{{ route('about') }}#privacy">Privacy Policy</a>.</p>
+  </form>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
+  <p class="au-alt">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
 </x-guest-layout>
